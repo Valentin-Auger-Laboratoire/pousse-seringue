@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="fr" translate="no">
+<html lang="en" translate="no">
 <head>
   <meta charset="UTF-8">
   <meta name="google" content="notranslate">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Dispositifs médicaux</title>
-  <meta name="description" content="Simulateur de trois dispositifs médicaux : pousse-seringue (chaîne mécanique, occlusion, pharmacocinétique), pompe à insuline en boucle fermée et hémomixeur de don de sang (pesée sur plateau basculant).">
+  <title>Medical devices</title>
+  <meta name="description" content="Simulator of three medical devices: syringe pump (mechanical drive, occlusion, pharmacokinetics), closed-loop insulin pump and blood-donation mixer (weighing on a tilting tray).">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -364,7 +364,7 @@
       syrRes = { p, ch, sim, pulse, dr, sc };
       const occ = sim.alarms.find((a) => a.type === 'occlusion'), anti = sim.alarms.find((a) => a.type === 'antibolus'), end = sim.alarms.find((a) => a.type === 'end');
       const delay = D.occlusionDelay(S.syringe, S.alarmP, S.Q);
-      $('kpiSyr').innerHTML = kpi(t('kV'), fmt(ch.v * 1e6 * 60, 1), 'µm/min') + kpi(t('kRpm'), fmt(ch.motorRpm, 2), 'tr/min') + kpi(t('kStep'), fmt(ch.volPerStep, 4), 'µL/pas') + kpi(t('kF'), fmt(ch.force, 1), 'N') +
+      $('kpiSyr').innerHTML = kpi(t('kV'), fmt(ch.v * 1e6 * 60, 1), 'µm/min') + kpi(t('kRpm'), fmt(ch.motorRpm, 2), lang === 'fr' ? 'tr/min' : 'rpm') + kpi(t('kStep'), fmt(ch.volPerStep, 4), lang === 'fr' ? 'µL/pas' : 'µL/step') + kpi(t('kF'), fmt(ch.force, 1), 'N') +
         kpi(t('kAuto'), dur(ch.duration), '') + kpi(t('kOccl'), dur(delay), '', delay > 1800 ? 'bad' : 'main') + kpi(t('kBolus'), fmt(D.occlusionBolus(S.syringe, S.alarmP), 2), 'mL') + kpi(t('kDel'), fmt(sim.delivered, 2), 'mL');
       const L = [];
       if (S.slack > 0) { const tS = (S.slack / S.Q) * 3600; if (tS > 30) L.push(['warn', T[lang].iSlack(dur(tS))]); }
@@ -416,7 +416,7 @@
       const ch = syrRes.ch;
       c.textAlign = 'left'; c.fillStyle = '#9b9b9f';
       c.fillText(S.syringe + ' mL · Ø ' + fmt(s.d, 1) + ' mm · ' + fmt(S.Q, 2) + ' mL/h', sx0, y0 - sh / 2 - 22);
-      c.fillText((lang === 'fr' ? 'moteur ' : 'motor ') + fmt(ch.motorRpm, 2) + ' tr/min · ' + fmt(ch.stepFreq, 1) + (lang === 'fr' ? ' pas/s' : ' steps/s'), x0, y0 + 58);
+      c.fillText((lang === 'fr' ? 'moteur ' : 'motor ') + fmt(ch.motorRpm, 2) + (lang === 'fr' ? ' tr/min · ' : ' rpm · ') + fmt(ch.stepFreq, 1) + (lang === 'fr' ? ' pas/s' : ' steps/s'), x0, y0 + 58);
       c.fillText((lang === 'fr' ? 'vis ' : 'screw ') + fmt(S.pitch, 2) + ' mm/tr · 1:' + S.ratio, vx0, y0 + 44);
       c.fillStyle = '#4a4a4e'; c.fillText(lang === 'fr' ? '(animation accélérée)' : '(sped-up animation)', 8, h - 8);
     }
